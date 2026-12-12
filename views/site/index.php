@@ -14,10 +14,10 @@ $this->title = 'ВелоТропа';
       <div class="split">
         <div class="hero-text">
           <h1>Тихие лесные тропы на электровелосипеде</h1>
-          <p>Выбирайте готовый маршрут по заповедному лесу или парку. Бесшумный электромотор мягко помогает на подъёмах, чтобы вы просто дышали хвойным воздухом.</p>
+          <p>Выбирайте электровелосипед для поездок по заповедному лесу или парку. Бесшумный электромотор мягко помогает на подъёмах, чтобы вы просто дышали хвойным воздухом.</p>
 
           <div class="hero-actions">
-            <button type="button" class="btn btn-accent">Выбрать маршрут</button>
+            <button type="button" class="btn btn-accent">Выбрать электровелосипед</button>
           </div>
         </div>
 
@@ -28,7 +28,7 @@ $this->title = 'ВелоТропа';
     </section>
 
     <!-- Популярные эко-тропы -->
-    <section id="routes" class="band band-lg">
+    <!-- <section id="routes" class="band band-lg">
       <div class="container">
         <div class="section-head">
           <div>
@@ -71,10 +71,31 @@ $this->title = 'ВелоТропа';
           </article>
         </div>
       </div>
-    </section>
+    </section> -->
+
+    <!-- О нас -->
+<section id="about" class="band band-lg">
+  <div class="container">
+    <div class="intro">
+      <h2>Бережный прокат с заботой о природе</h2>
+      <p>Мы открыли сервис в 2022 году, чтобы прогулки на свежем воздухе были доступными и лёгкими для каждого — без спешки и спортивных рекордов. Наши электровелосипеды заряжаются от солнечных панелей, проходят ежедневный осмотр и выдаются без залога.</p>
+    </div>
+
+    <div class="cards">
+      <figure class="card">
+        <img src="<?= Url::to('@web/images/about_us_1.jpg') ?>" alt="Деревянный павильон проката с солнечными панелями на крыше и зелёными электровелосипедами">
+        <figcaption>Павильон с солнечной зарядкой</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="<?= Url::to('@web/images/about_us_2.jpg') ?>" alt="Дружелюбная команда сервиса готовит электровелосипед и шлем для гостя">
+        <figcaption>Команда поможет с посадкой</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
     <!-- Технологии и парк электровелосипедов -->
-    <section id="bikes" class="container section">
+    <section id="bikes" class="container section band" style="border-bottom: none;">
       <div class="split">
         <img class="bikes-photo" src="<?= Url::to('@web/images/fourth.jpg') ?>">
 

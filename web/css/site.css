@@ -9,7 +9,7 @@
 
 @font-face {
   font-family: "Commissioner";
-  src: url("../fonts/Commissioner-Commissioner-VariableFont_FLAR,VOLM,slnt,wght.ttf")
+  src: url("../fonts/Commissioner-VariableFont_FLAR\,VOLM\,slnt\,wght.ttf")
     format("truetype");
   font-weight: 100 900;
   font-style: normal;
@@ -42,7 +42,7 @@
   --tertiary: #5e2d00;
 
   --surface: #fff9ec;
-  --surface-lowest: #FAF3E4;
+  --surface-lowest: #faf3e4;
   --surface-low: #fff9ec;
   --surface-variant: #dde5db;
   --on-surface: #1e1c13;
@@ -808,5 +808,36 @@ a.desc:after {
 
   .split {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- О нас ---------- */
+#about {
+  border-bottom: 0;
+}
+
+#about figcaption {
+  padding: var(--space-md);
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (min-width: 1024px) {
+  #about .container {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+  }
+
+  .container-form {
+    width: 500px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--outline-variant);
   }
 }

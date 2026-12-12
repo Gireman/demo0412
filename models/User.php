@@ -33,7 +33,7 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
-            [['email', 'password_hash', 'phone', 'role_id'], 'required'],
+            [['email', 'password_hash', 'phone'], 'required'],
             [['role_id'], 'integer'],
             [['email', 'password_hash'], 'string', 'max' => 255],
             [['phone'], 'string', 'max' => 20],
@@ -42,6 +42,7 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
             [['email'], 'unique'],
             [['role_id'], 'integer'],
             [['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::className(), 'targetAttribute' => ['role_id' => 'id']],
+            [['role_id'], 'default', 'value' => 2],
         ];
     }
 
@@ -53,7 +54,7 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
         return [
             'id' => 'ID',
             'email' => 'Email',
-            'password_hash' => 'Password Hash',
+            'password_hash' => 'Password',
             'phone' => 'Phone',
             'role_id' => 'Role ID',
         ];
@@ -106,6 +107,22 @@ public function validateAuthKey($authKey)
 
 public function validatePassword($password)
 {
-    return Yii::$app->security->validatePassword($password, $this->password_hash);
+    if ($this->password_hash === $password) return $this->password_hash === $password;
+    else return Yii::$app->security->validatePassword($password, $this->password_hash);   
 }
+
+public static function findByEmail($email)
+{
+    return static::findOne(['email' => $email]);
+}
+
+public function register()
+{
+    if ($this->validate()) {
+        $this->password_hash = Yii::$app->security->generatePasswordHash($this->password_hash); // Хэшируем пароль
+        return $this->save(false); // Сохраняем пользователя без повторной валидации
+    }
+    return false;
+}
+
 }

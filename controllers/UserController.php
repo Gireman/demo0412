@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use Yii;
 use app\models\User;
 use app\models\UserSearch;
 use yii\web\Controller;
@@ -67,18 +68,19 @@ class UserController extends Controller
     public function actionCreate()
     {
         $model = new User();
-
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
-            }
-        } else {
-            $model->loadDefaultValues();
-        }
-
-        return $this->render('create', [
-            'model' => $model,
-        ]);
+    
+         if ($model->load(Yii::$app->request->post())) {
+             if ($model->register()) {
+                 Yii::$app->session->setFlash('success', 'Регистрация прошла успешно!');
+                return $this->redirect(['site/index']); // Перенаправляем на главную страницу
+             } else {
+                 Yii::$app->session->setFlash('error', 'Ошибка при регистрации. ' . json_encode($model->getErrors(), JSON_UNESCAPED_UNICODE));
+             }
+         }
+    
+         return $this->render('create', [
+             'model' => $model,
+         ]);
     }
 
     /**

@@ -30,7 +30,7 @@ AppAsset::register($this);
     <?php
     NavBar::begin([
         'brandLabel' => '<span class = "logo">ВелоТропа</span>',
-        'brandUrl' => Yii::$app->homeUrl,
+        'brandUrl' => ['/site/index'],
         'options' => [
             'class' => 'navbar navbar-expand-md navbar-dark fixed-top',
         ],
@@ -38,15 +38,16 @@ AppAsset::register($this);
     echo Nav::widget([
         'options' => ['class' => 'main-nav'],
         'items' => [
-            ['label' => 'О нас', 'url' => ['/site/about'], 'linkOptions' => ['style' => 'color: #414942;']],
-            ['label' => 'Электровелосипеды', 'url' => ['/site/Контакты'], 'linkOptions' => ['style' => 'color: #414942;']],
+            ['label' => 'Главная', 'url' => ['/site/index'], 'linkOptions' => ['style' => 'color: #414942;']],
+            //['label' => 'О нас', 'url' => ['/site/about'], 'linkOptions' => ['style' => 'color: #414942;']],
+            ['label' => 'Электровелосипеды', 'url' => ['/site/bikes'], 'linkOptions' => ['style' => 'color: #414942;']],
             Yii::$app->user->isGuest ? (
                 //Html::tag('label', 'Войти', ['class' => 'btn btn-accent'])
                 ['label' => 'Войти', 'url' => ['/site/login'], 'linkOptions' => ['class' => 'btn btn-nav']]
             ) : (
                 '<li>'
                 . Html::beginForm(['/site/logout'], 'post', ['class' => 'form-inline'])
-                . Html::submitButton('Выйти', ['class' => 'btn btn-nav logout'])
+                . Html::submitButton('Выйти', ['class' => 'btn btn-nav'])
                 . Html::endForm()
                 . '</li>'
             )
