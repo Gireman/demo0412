@@ -829,15 +829,397 @@ a.desc:after {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: center;
   }
+}
 
+.container-form {
+  width: 500px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--outline-variant);
+}
+
+/* ---------- Аренда (rental/index) ---------- */
+main {
+  overflow-x: clip; /* чтобы полоса во всю ширину не давала прокрутку */
+}
+
+.rental-index .section-head {
+  align-items: flex-start;
+  padding: 0 9px var(--space-xl);
+}
+
+.rental-index h1 {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+}
+
+.rental-index .section-head p {
+  font-size: 18px;
+  line-height: 28px;
+}
+
+/* полоса на всю ширину, даже внутри .container из layout */
+.rental-index .band {
+  margin-inline: calc(50% - 50vw);
+}
+
+.rental-index .card img {
+  aspect-ratio: 16 / 10;
+}
+
+.rental-index .card-footer {
+  justify-content: flex-end;
+  padding: var(--space-md) 0 0;
+  background: none;
+}
+
+.rental-index dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+  padding-top: var(--space-xs);
+}
+
+.rental-index dl > div {
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--surface-low);
+}
+
+.rental-index dt {
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rental-index dd {
+  margin: var(--space-xs) 0 0;
+  color: var(--primary);
+}
+
+/* Bootstrap иначе убирает фон кнопки при наведении */
+.rental-index .btn-accent:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.rental-index .btn-primary:hover {
+  color: var(--on-primary);
+}
+
+.rental-index .pagination {
+  justify-content: center;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .rental-index .section-head {
+    align-items: flex-end;
+  }
+
+  .rental-index h1 {
+    font-size: 48px;
+    line-height: 54px;
+  }
+}
+
+.rental-index .pagination {
+  --bs-pagination-color: var(--primary);
+  --bs-pagination-hover-color: var(--primary);
+  --bs-pagination-active-bg: var(--primary);
+  --bs-pagination-active-border-color: var(--primary);
+}
+
+/* статус только для информации, не нажимается */
+.rental-index .card-footer .btn {
+  margin-left: auto;
+  pointer-events: none;
+}
+
+.rental-index .user-id {
+  color: var(--on-surface-variant);
+  font-size: 14px;
+}
+
+@keyframes fadeIn {
+  from {
+      opacity: 0;
+      transform: translateY(10px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+body {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes pulseThreeSteps {
+  0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(22, 101, 52, 0.6);
+  }
+  50% {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 12px rgba(22, 101, 52, 0);
+  }
+  100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(22, 101, 52, 0);
+  }
+}
+
+.pulse-button {
+  animation: pulseThreeSteps 2s infinite;
+}
+
+.help-block {
+  color: red;
+}
+
+.invalid-feedback {
+  color: red;
+}
+
+/* =====================================================================
+   АДАПТИВ / МОБИЛЬНОЕ МЕНЮ («бургер»)
+   ===================================================================== */
+
+/* ---------- Кнопка-бургер (видна только < 768px, это делает navbar-expand-md) ---------- */
+.navbar-toggler {
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-sm);
+  background: var(--surface-lowest);
+  transition: background-color var(--transition);
+}
+
+.navbar-toggler:hover {
+  background: var(--surface-variant);
+}
+
+.navbar-toggler:focus {
+  outline: none;
+}
+
+.navbar-toggler:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* три полоски вместо белой иконки Bootstrap; при открытии превращаются в крестик */
+.navbar-toggler-icon {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 0 auto;
+  border-radius: 2px;
+  background: var(--primary);
+  transition: background-color var(--transition);
+}
+
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  transition: transform 200ms ease-out, top 200ms ease-out;
+}
+
+.navbar-toggler-icon::before {
+  top: -7px;
+}
+
+.navbar-toggler-icon::after {
+  top: 7px;
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+  background: transparent;
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* ---------- Мобильная шапка и выпадающее меню (< 768px) ---------- */
+@media (max-width: 767.98px) {
+  .navbar {
+    padding-block: 12px;
+  }
+
+  .navbar > .container {
+    padding-inline: var(--space-md);
+  }
+
+  /* выпадающая панель; если экран низкий (альбомная ориентация) — прокручивается */
+  .navbar-collapse {
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-nav {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--outline-variant);
+  }
+
+  .main-nav > li:last-child {
+    margin-left: 0;
+    margin-top: var(--space-md);
+    padding-bottom: var(--space-sm);
+  }
+
+  /* крупные зоны нажатия (≥ 44px) */
+  .main-nav .nav-link {
+    padding: 14px var(--space-xs);
+    border-bottom: 1px solid var(--outline-variant);
+    font-size: 16px;
+  }
+
+  /* «Войти» / «Выйти» — на всю ширину */
+  .main-nav .nav-link.btn-nav,
+  .main-nav .btn-nav {
+    width: 100%;
+    padding: 12px var(--space-lg);
+    border-bottom: 0;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .main-nav form,
+  .main-nav .form-inline {
+    display: block;
+    width: 100%;
+  }
+
+  /* фиксированная шапка стала ниже — отступ контента можно уменьшить */
+  main > .container {
+    padding-top: 84px;
+  }
+}
+
+/* ---------- Формы (регистрация, вход, аренда) ---------- */
+/* на телефоне форма не центрируется абсолютом (иначе уезжает под шапку/футер) */
+@media (max-width: 767.98px) {
   .container-form {
-    width: 500px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    padding: 20px;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--outline-variant);
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: 500px;
+    margin: var(--space-lg) auto;
+    padding: var(--space-md);
+  }
+
+  .container-form .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- Таблицы админки: горизонтальная прокрутка вместо поломки вёрстки ---------- */
+.grid-view,
+.detail-view-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.detail-view {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ---------- Маленькие телефоны ---------- */
+@media (max-width: 575.98px) {
+  .container {
+    padding-inline: var(--space-md);
+  }
+
+  .hero-text h1 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .hero-actions,
+  .pulse-button,
+  .hero-actions form,
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .rental-index h1 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .rental-index .section-head > .btn {
+    width: 100%;
+  }
+
+  .card-body {
+    padding: var(--space-md);
+  }
+
+  /* даты вида «21 сентября 13:15» не влезают в две колонки */
+  .rental-index dl {
+    grid-template-columns: 1fr;
+  }
+
+  /* футер: два блока друг под другом */
+  .footer > .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    text-align: center;
+  }
+
+  .footer > .container > p {
+    float: none !important;
+  }
+}
+
+/* уважаем настройку «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+  .pulse-button,
+  body {
+    animation: none;
+  }
+
+  .navbar-toggler-icon,
+  .navbar-toggler-icon::before,
+  .navbar-toggler-icon::after {
+    transition: none;
   }
 }

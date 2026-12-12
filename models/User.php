@@ -125,4 +125,9 @@ public function register()
     return false;
 }
 
+public function isAdmin()
+{
+    return $this->role_id == 1; // id роли администратора
+}
+
 }

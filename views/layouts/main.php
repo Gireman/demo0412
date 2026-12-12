@@ -11,6 +11,21 @@ use yii\bootstrap4\Nav;
 use yii\bootstrap4\NavBar;
 
 AppAsset::register($this);
+
+// Мобильное меню («бургер»): закрывается по Esc и по клику вне меню
+$this->registerJs(<<<'JS'
+(function () {
+    var $menu = $('.navbar-collapse');
+    function closeMenu() {
+        if ($menu.hasClass('show')) { $menu.collapse('hide'); }
+    }
+    $(document).on('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); } });
+    $(document).on('click', function (e) {
+        if (!$(e.target).closest('.navbar').length) { closeMenu(); }
+    });
+})();
+JS
+);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -40,7 +55,9 @@ AppAsset::register($this);
         'items' => [
             ['label' => 'Главная', 'url' => ['/site/index'], 'linkOptions' => ['style' => 'color: #414942;']],
             //['label' => 'О нас', 'url' => ['/site/about'], 'linkOptions' => ['style' => 'color: #414942;']],
-            ['label' => 'Электровелосипеды', 'url' => ['/site/bikes'], 'linkOptions' => ['style' => 'color: #414942;']],
+            ['label' => 'Электровелосипеды', 'url' => ['/rental/index'], 'linkOptions' => ['style' => 'color: #414942;']],
+            ['label' => 'Админ-панель', 'url' => ['/admin/index'], 'linkOptions' => ['style' => 'color: #414942;'],
+                'visible' => !Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin(),],
             Yii::$app->user->isGuest ? (
                 //Html::tag('label', 'Войти', ['class' => 'btn btn-accent'])
                 ['label' => 'Войти', 'url' => ['/site/login'], 'linkOptions' => ['class' => 'btn btn-nav']]

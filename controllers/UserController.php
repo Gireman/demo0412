@@ -8,6 +8,7 @@ use app\models\UserSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\filters\AccessControl;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -22,6 +23,25 @@ class UserController extends Controller
         return array_merge(
             parent::behaviors(),
             [
+                'access' => [
+                    'class' => AccessControl::className(),
+                    'rules' => [
+                        // Регистрация: только для гостей
+                        [
+                            'actions' => ['create'],
+                            'allow' => true,
+                            'roles' => ['?'],
+                        ],
+                        // Всё остальное (включая create для админа): только администратор
+                        [
+                            'allow' => true,
+                            'roles' => ['@'],
+                            'matchCallback' => function () {
+                                return Yii::$app->user->identity->isAdmin();
+                            },
+                        ],
+                    ],
+                ],
                 'verbs' => [
                     'class' => VerbFilter::className(),
                     'actions' => [
@@ -70,6 +90,10 @@ class UserController extends Controller
         $model = new User();
     
          if ($model->load(Yii::$app->request->post())) {
+             // Запрещаем выбирать роль через форму: гость всегда регистрируется обычным пользователем
+             if (Yii::$app->user->isGuest || !Yii::$app->user->identity->isAdmin()) {
+                 $model->role_id = 2;
+             }
              if ($model->register()) {
                  Yii::$app->session->setFlash('success', 'Регистрация прошла успешно!');
                 return $this->redirect(['site/index']); // Перенаправляем на главную страницу

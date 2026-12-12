@@ -17,7 +17,9 @@ $this->title = 'ВелоТропа';
           <p>Выбирайте электровелосипед для поездок по заповедному лесу или парку. Бесшумный электромотор мягко помогает на подъёмах, чтобы вы просто дышали хвойным воздухом.</p>
 
           <div class="hero-actions">
-            <button type="button" class="btn btn-accent">Выбрать электровелосипед</button>
+            <form action="<?= Url::to(['/rental/index']) ?>">
+              <button type="submit" class="btn btn-accent pulse-button">Выбрать электровелосипед</button>
+            </form>
           </div>
         </div>
 
@@ -97,7 +99,7 @@ $this->title = 'ВелоТропа';
     <!-- Технологии и парк электровелосипедов -->
     <section id="bikes" class="container section band" style="border-bottom: none;">
       <div class="split">
-        <img class="bikes-photo" src="<?= Url::to('@web/images/fourth.jpg') ?>">
+        <img class="bikes-photo" src="<?= Url::to('@web/images/bikes/forest_cruiser_e250.jpg') ?>">
 
         <div class="bikes-text">
           <div class="intro">
@@ -112,11 +114,13 @@ $this->title = 'ВелоТропа';
             <p>Прямая комфортная посадка, корзина для термоса и встроенный навигатор по эко-тропам.</p>
             <footer>
               <div class="price">
-                <span class="mono">650 ₽ / час</span>
+                <span class="mono">много ₽ / час</span>
               </div>
-              <button type="button" class="btn btn-primary">
+              <form action="<?= Url::to(['/rental/index']) ?>">
+              <button type="submit" class="btn btn-primary">
                 Забронировать байк
               </button>
+</form>
             </footer>
           </article>
         </div>

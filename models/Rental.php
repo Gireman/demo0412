@@ -34,11 +34,12 @@ class Rental extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['user_id', 'bike_id', 'start_time', 'end_time', 'status_id'], 'required'],
+            [['user_id', 'bike_id', 'start_time', 'end_time'], 'required'],
             [['user_id', 'bike_id', 'status_id'], 'integer'],
             [['start_time', 'end_time'], 'safe'],
             [['bike_id'], 'exist', 'skipOnError' => true, 'targetClass' => Bike::className(), 'targetAttribute' => ['bike_id' => 'id']],
             [['status_id'], 'exist', 'skipOnError' => true, 'targetClass' => RentalStatus::className(), 'targetAttribute' => ['status_id' => 'id']],
+            [['status_id'], 'default', 'value' => 1],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
         ];
     }
